@@ -1,0 +1,38 @@
+type: cockroachdb
+status:
+  class: receiver
+  stability:
+    alpha: [metrics]
+
+attributes:
+{%- for group in groups %}
+  {%- for attr in group.attributes %}
+  {{ attr.id }}:
+    description: "{{ attr.brief }}"
+    type: {{ attr.type }}
+    {%- if attr.type == "boolean" %}
+    type: bool 
+    {%- endif %}
+  {%- endfor %}
+{%- endfor %}
+
+metrics:
+{%- for group in groups %}
+  {%- if group.type == "metric" %}
+  {%- for metric in group.metrics %}
+  {{ group.prefix }}.{{ metric.name }}:
+    enabled: true
+    description: "{{ metric.brief }}"
+    unit: "{{ metric.unit }}"
+    gauge: 
+      value_type: {{ "int" if "int" in metric.instrument else "double" }}
+    attributes:
+      {%- for attr in group.attributes %}
+      - {{ attr.id }}
+      {%- endfor %}
+      {%- for attr in metric.attributes %}
+      - {{ attr.id }}
+      {%- endfor %}
+  {%- endfor %}
+  {%- endif %}
+{%- endfor %}

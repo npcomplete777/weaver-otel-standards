@@ -1,0 +1,20 @@
+registry:
+  imports:
+    - git:
+        repo: https://github.com/open-telemetry/semantic-conventions.git
+        tag: v1.26.0
+        subdir: model
+  semconv_registry:
+    - semantic-conventions/custom
+
+pipelines:
+  - name: cockroachdb-gen
+    source:
+      registry:
+        groups:
+          - "cockroachdb.*"
+    output:
+      path: ./output/cockroachdb
+    templates:
+      - path: templates/mdatagen/metadata.yaml.j2
+        output: metadata.yaml
