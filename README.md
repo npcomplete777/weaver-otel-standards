@@ -152,4 +152,4 @@ Internal use only - Enterprise proprietary.
 
 ---
 
-**Maintained by Platform Engineering** | Last updated: December 2024
+**Maintained by Platform Engineering** | Last updated: December 2025
