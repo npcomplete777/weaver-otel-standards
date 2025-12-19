@@ -81,3 +81,50 @@ otelcol --config=test-config.yaml
 ### Example: Minimal Receiver
 
 See `output/airflow/` for generated reference implementation.
+
+## Code Generation Workflow
+
+### Quick Start
+
+1. **Create convention template:**
+```bash
+   ./scripts/generate-receiver-template.sh myreceiver
+```
+
+2. **Define your metrics** in `registry/myreceiver/metrics.yaml`
+
+3. **Add to manifest** (`registry/registry_manifest.yaml`):
+```yaml
+   files:
+     - myreceiver/metrics.yaml
+```
+
+4. **Update template config** (`templates/registry/codegen/weaver.yaml`) - add 6 entries for your receiver
+
+5. **Validate:**
+```bash
+   weaver registry check -r registry
+```
+
+6. **Generate code:**
+```bash
+   weaver registry generate \
+     --registry=registry \
+     --templates=templates/registry/codegen \
+     --output=output \
+     .
+```
+
+7. **Review generated files** in `output/myreceiver/`:
+   - `metadata.yaml` - Collector metadata
+   - `metrics_gen.go` - Metric helpers
+   - `attributes_gen.go` - Attribute constants
+   - `metadata_gen.go` - Initialization
+   - `config_base_gen.go` - Config struct
+   - `factory_gen.go` - Factory boilerplate
+
+### Detailed Documentation
+
+For complete code generation documentation, see:
+- [Weaver CLI Guide](../tooling/weaver-guide.md)
+- [Code Generation Guide](../tooling/code-generation.md)
