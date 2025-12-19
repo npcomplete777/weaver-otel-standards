@@ -1,0 +1,22 @@
+{%- set receiver = params.receiver_name %}
+
+type: {{ receiver }}
+status:
+  class: receiver
+  stability:
+    alpha: [metrics]
+metrics:
+{%- for g in ctx.groups %}
+  {%- if g.type == "metric" and g.id.startswith(receiver) %}
+  {{ g.metric_name }}:
+    description: {{ g.brief }}
+    unit: {{ g.unit }}
+    instrument: {{ g.instrument }}
+    {%- if g.attributes %}
+    attributes:
+      {%- for attr in g.attributes %}
+      - {{ attr.name }}
+      {%- endfor %}
+    {%- endif %}
+  {%- endif %}
+{%- endfor %}

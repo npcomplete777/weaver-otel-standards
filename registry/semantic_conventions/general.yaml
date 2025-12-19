@@ -1,0 +1,36 @@
+groups:
+  - id: customer
+    type: attribute_group
+    brief: "Standard attributes for customer identification."
+    stability: stable
+    attributes:
+      - id: id
+        type: string
+        brief: "The canonical UUID of the customer."
+        requirement_level: required
+        stability: stable
+        examples: ["c-12345"]
+      - id: tier
+        type: string
+        brief: "The subscription tier."
+        requirement_level: recommended
+        stability: stable
+        examples: ["free", "gold", "platinum"]
+
+  - id: app
+    type: entity
+    brief: "Standard resource attributes."
+    stability: stable
+    attributes:
+      - id: name
+        type: string
+        brief: "The logical name of the service."
+        requirement_level: required
+        stability: stable
+        examples: ["my-service", "payment-api"]
+      - id: version
+        type: string
+        brief: "The deployed version."
+        requirement_level: required
+        stability: stable
+        examples: ["1.0.0", "2.3.1-beta"]

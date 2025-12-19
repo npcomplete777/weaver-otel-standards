@@ -1,0 +1,64 @@
+groups:
+  - id: cockroachdb.attributes
+    type: attribute_group
+    stability: alpha
+    brief: "CockroachDB SQL Attributes"
+    attributes:
+      - id: database
+        type: string
+        stability: alpha
+        brief: "Database name"
+        examples: ["defaultdb", "finance"]
+      - id: table
+        type: string
+        stability: alpha
+        brief: "Table name"
+        examples: ["users", "orders"]
+      - id: index
+        type: string
+        stability: alpha
+        brief: "Index name"
+        examples: ["primary", "idx_user_email"]
+      - id: query
+        type: string
+        stability: alpha
+        brief: "SQL Query text"
+        examples: ["SELECT * FROM users"]
+
+  - id: cockroachdb.sql.conns
+    metric_name: cockroachdb.sql.conns
+    type: metric
+    stability: alpha
+    brief: "Number of active SQL connections"
+    unit: "{connections}"
+    instrument: gauge
+
+  - id: cockroachdb.storage.capacity
+    metric_name: cockroachdb.storage.capacity
+    type: metric
+    stability: alpha
+    brief: "Total storage capacity"
+    unit: "By"
+    instrument: gauge
+
+  - id: cockroachdb.statement.execution.count
+    metric_name: cockroachdb.statement.execution.count
+    type: metric
+    stability: alpha
+    brief: "Number of times this statement was executed"
+    unit: "{executions}"
+    instrument: gauge
+    attributes:
+      - ref: database
+      - ref: query
+
+  - id: cockroachdb.index.reads.total
+    metric_name: cockroachdb.index.reads.total
+    type: metric
+    stability: alpha
+    brief: "Total number of reads from this index"
+    unit: "{reads}"
+    instrument: gauge
+    attributes:
+      - ref: table
+      - ref: index

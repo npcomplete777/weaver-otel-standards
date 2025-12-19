@@ -1,0 +1,56 @@
+groups:
+  - id: mongodbatlas.receiver.attributes
+    type: attribute_group
+    brief: "MongoDB Atlas receiver attributes"
+    stability: stable
+    attributes:
+      - id: mongodb.cluster.name
+        type: string
+        brief: "MongoDB Atlas cluster name"
+        requirement_level: required
+        stability: stable
+        examples: ["prod-cluster-01", "analytics-cluster"]
+      - id: mongodb.database.name
+        type: string
+        brief: "Database name"
+        requirement_level: recommended
+        stability: stable
+        examples: ["admin", "customers", "analytics"]
+      - id: mongodb.collection.name
+        type: string
+        brief: "Collection name"
+        requirement_level: recommended
+        stability: stable
+        examples: ["users", "orders", "events"]
+
+  - id: mongodbatlas.database.size
+    metric_name: mongodbatlas.database.size
+    type: metric
+    stability: stable
+    brief: "Database storage size"
+    unit: "By"
+    instrument: gauge
+    attributes:
+      - ref: mongodb.cluster.name
+      - ref: mongodb.database.name
+
+  - id: mongodbatlas.connections.current
+    metric_name: mongodbatlas.connections.current
+    type: metric
+    stability: stable
+    brief: "Current number of connections"
+    unit: "{connections}"
+    instrument: gauge
+    attributes:
+      - ref: mongodb.cluster.name
+
+  - id: mongodbatlas.operations.rate
+    metric_name: mongodbatlas.operations.rate
+    type: metric
+    stability: stable
+    brief: "Rate of operations per second"
+    unit: "{operations}/s"
+    instrument: gauge
+    attributes:
+      - ref: mongodb.cluster.name
+      - ref: mongodb.database.name

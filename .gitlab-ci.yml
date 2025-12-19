@@ -1,0 +1,73 @@
+# GitLab CI/CD Pipeline for OTEL Registry
+# Validates registry changes and generates artifacts
+
+stages:
+  - validate
+  - generate
+  - publish
+
+variables:
+  WEAVER_VERSION: "latest"
+
+# Validate registry on all branches
+validate:registry:
+  stage: validate
+  image: ghcr.io/open-telemetry/weaver:${WEAVER_VERSION}
+  script:
+    - echo "Validating OTEL registry..."
+    - weaver registry check -r registry
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+# Generate code artifacts from registry
+generate:artifacts:
+  stage: generate
+  image: ghcr.io/open-telemetry/weaver:${WEAVER_VERSION}
+  script:
+    - echo "Generating artifacts from registry..."
+    - mkdir -p artifacts
+    - |
+      for receiver in airflow databricks cockroachdb; do
+        echo "Generating ${receiver} artifacts..."
+        weaver registry generate \
+          --registry=registry \
+          --templates=templates/registry/codegen \
+          --output=artifacts/${receiver} \
+          ${receiver}
+      done
+  artifacts:
+    paths:
+      - artifacts/
+    expire_in: 30 days
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+# Publish documentation
+publish:docs:
+  stage: publish
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache git
+  script:
+    - echo "Publishing documentation..."
+    - mkdir -p public
+    - cp -r docs/* public/
+    - cp README.md public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+# Publish to internal artifact repository (optional)
+publish:artifacts:
+  stage: publish
+  image: alpine:latest
+  script:
+    - echo "Publishing artifacts to internal repository..."
+    - echo "Version: ${CI_COMMIT_TAG:-${CI_COMMIT_SHORT_SHA}}"
+    # Add your artifact publishing logic here
+    # Example: curl -X POST -F file=@artifact.tar.gz https://artifacts.internal/upload
+  rules:
+    - if: '$CI_COMMIT_TAG'

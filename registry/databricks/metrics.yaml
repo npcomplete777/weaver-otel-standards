@@ -1,0 +1,50 @@
+groups:
+  - id: databricks.attributes
+    type: attribute_group
+    stability: alpha
+    brief: "Databricks Resource Attributes"
+    attributes:
+      - id: databricks.job.name
+        type: string
+        stability: alpha
+        brief: "Name of the job"
+        examples: ["nightly_batch_job"]
+      - id: databricks.job.state
+        type: string
+        stability: alpha
+        brief: "State of the job"
+        examples: ["RUNNING", "TERMINATED", "INTERNAL_ERROR"]
+      - id: databricks.cluster.id
+        type: string
+        stability: alpha
+        brief: "Cluster Identifier"
+        examples: ["0205-123456-abcdef12"]
+
+  - id: databricks.job.count
+    metric_name: databricks.job.count
+    type: metric
+    stability: alpha
+    brief: "Total number of jobs in the workspace"
+    unit: "{job}"
+    instrument: updowncounter
+
+  - id: databricks.job.run.count
+    metric_name: databricks.job.run.count
+    type: metric
+    stability: alpha
+    brief: "Number of job runs by state"
+    unit: "{run}"
+    instrument: counter
+    attributes:
+      - ref: databricks.job.state
+
+  - id: databricks.job.run.duration
+    metric_name: databricks.job.run.duration
+    type: metric
+    stability: alpha
+    brief: "Duration of job run from start to completion"
+    unit: "ms"
+    instrument: gauge
+    attributes:
+      - ref: databricks.job.name
+      - ref: databricks.job.state

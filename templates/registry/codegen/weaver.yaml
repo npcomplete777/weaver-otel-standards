@@ -1,0 +1,132 @@
+templates:
+  # --- metadata.yaml for each receiver ---
+  - pattern: metadata.yaml.j2
+    filter: "."
+    application_mode: single
+    file_name: airflow/metadata.yaml
+    params:
+      receiver_name: "airflow"
+
+  - pattern: metadata.yaml.j2
+    filter: "."
+    application_mode: single
+    file_name: cockroachdb/metadata.yaml
+    params:
+      receiver_name: "cockroachdb"
+
+  - pattern: metadata.yaml.j2
+    filter: "."
+    application_mode: single
+    file_name: databricks/metadata.yaml
+    params:
+      receiver_name: "databricks"
+
+  # --- metrics_gen.go for each receiver ---
+  - pattern: metrics.go.j2
+    filter: "."
+    application_mode: single
+    file_name: airflow/metrics_gen.go
+    params:
+      receiver_name: "airflow"
+
+  - pattern: metrics.go.j2
+    filter: "."
+    application_mode: single
+    file_name: cockroachdb/metrics_gen.go
+    params:
+      receiver_name: "cockroachdb"
+
+  - pattern: metrics.go.j2
+    filter: "."
+    application_mode: single
+    file_name: databricks/metrics_gen.go
+    params:
+      receiver_name: "databricks"
+
+  # --- attributes_gen.go for each receiver ---
+  - pattern: attributes.go.j2
+    filter: "."
+    application_mode: single
+    file_name: airflow/attributes_gen.go
+    params:
+      receiver_name: "airflow"
+
+  - pattern: attributes.go.j2
+    filter: "."
+    application_mode: single
+    file_name: cockroachdb/attributes_gen.go
+    params:
+      receiver_name: "cockroachdb"
+
+  - pattern: attributes.go.j2
+    filter: "."
+    application_mode: single
+    file_name: databricks/attributes_gen.go
+    params:
+      receiver_name: "databricks"
+
+  # --- metadata_gen.go for each receiver ---
+  - pattern: metadata_helpers.go.j2
+    filter: "."
+    application_mode: single
+    file_name: airflow/metadata_gen.go
+    params:
+      receiver_name: "airflow"
+
+  - pattern: metadata_helpers.go.j2
+    filter: "."
+    application_mode: single
+    file_name: cockroachdb/metadata_gen.go
+    params:
+      receiver_name: "cockroachdb"
+
+  - pattern: metadata_helpers.go.j2
+    filter: "."
+    application_mode: single
+    file_name: databricks/metadata_gen.go
+    params:
+      receiver_name: "databricks"
+
+  # --- config_base_gen.go for each receiver ---
+  - pattern: config_base.go.j2
+    filter: "."
+    application_mode: single
+    file_name: airflow/config_base_gen.go
+    params:
+      receiver_name: "airflow"
+
+  - pattern: config_base.go.j2
+    filter: "."
+    application_mode: single
+    file_name: cockroachdb/config_base_gen.go
+    params:
+      receiver_name: "cockroachdb"
+
+  - pattern: config_base.go.j2
+    filter: "."
+    application_mode: single
+    file_name: databricks/config_base_gen.go
+    params:
+      receiver_name: "databricks"
+
+  # --- factory_gen.go for each receiver ---
+  - pattern: factory.go.j2
+    filter: "."
+    application_mode: single
+    file_name: airflow/factory_gen.go
+    params:
+      receiver_name: "airflow"
+
+  - pattern: factory.go.j2
+    filter: "."
+    application_mode: single
+    file_name: cockroachdb/factory_gen.go
+    params:
+      receiver_name: "cockroachdb"
+
+  - pattern: factory.go.j2
+    filter: "."
+    application_mode: single
+    file_name: databricks/factory_gen.go
+    params:
+      receiver_name: "databricks"

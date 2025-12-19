@@ -1,0 +1,60 @@
+groups:
+  - id: http.server.span.attributes
+    type: attribute_group
+    brief: "Standard HTTP server span attributes"
+    stability: stable
+    attributes:
+      - id: http.method
+        type: string
+        brief: "HTTP request method"
+        requirement_level: required
+        stability: stable
+        examples: ["GET", "POST", "PUT", "DELETE"]
+      - id: http.route
+        type: string
+        brief: "HTTP route pattern"
+        requirement_level: required
+        stability: stable
+        examples: ["/api/v1/users/{id}", "/health"]
+      - id: http.status_code
+        type: int
+        brief: "HTTP response status code"
+        requirement_level: required
+        stability: stable
+        examples: [200, 404, 500]
+      - id: http.target
+        type: string
+        brief: "Full HTTP request target"
+        requirement_level: recommended
+        stability: stable
+        examples: ["/api/v1/users/123?detail=true"]
+
+  - id: database.span.attributes
+    type: attribute_group
+    brief: "Standard database operation span attributes"
+    stability: stable
+    attributes:
+      - id: db.system
+        type: string
+        brief: "Database system identifier"
+        requirement_level: required
+        stability: stable
+        examples: ["postgresql", "mongodb", "cockroachdb", "snowflake"]
+      - id: db.name
+        type: string
+        brief: "Database name"
+        requirement_level: required
+        stability: stable
+        examples: ["customers", "analytics", "finance"]
+      - id: db.operation
+        type: string
+        brief: "Database operation type"
+        requirement_level: required
+        stability: stable
+        examples: ["SELECT", "INSERT", "UPDATE", "DELETE"]
+      - id: db.statement
+        type: string
+        brief: "Database statement (sanitized)"
+        requirement_level: recommended
+        stability: stable
+        examples: ["SELECT * FROM users WHERE id = ?"]

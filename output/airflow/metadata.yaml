@@ -1,0 +1,29 @@
+
+
+type: "airflow"
+status:
+  class: receiver
+  stability:
+    alpha: [metrics]
+metrics:
+  "airflow.dag.run.count":
+    description: "Number of DAG runs by state"
+    unit: "{runs}"
+    instrument: "counter"
+    attributes:
+      - "dag.id"
+      - "state"
+  "airflow.dag.run.duration":
+    description: "Duration of DAG run execution"
+    unit: "s"
+    instrument: "gauge"
+    attributes:
+      - "dag.id"
+      - "run.id"
+      - "state"
+  "airflow.pool.slots.open":
+    description: "Number of open slots in pool"
+    unit: "{slots}"
+    instrument: "gauge"
+    attributes:
+      - "pool.name"

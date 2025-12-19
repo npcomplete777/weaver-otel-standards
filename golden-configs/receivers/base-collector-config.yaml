@@ -1,0 +1,114 @@
+# Golden Configuration: Base OTEL Collector
+# Purpose: Standard receiver configurations for enterprise deployment
+# Maintained by: Platform Engineering
+# Last updated: 2024-12
+
+receivers:
+  # Prometheus scraping for Kubernetes pods
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: 'kubernetes-pods'
+          kubernetes_sd_configs:
+            - role: pod
+          relabel_configs:
+            - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+              action: keep
+              regex: true
+            - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+              action: replace
+              target_label: __metrics_path__
+              regex: (.+)
+            - source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]
+              action: replace
+              regex: ([^:]+)(?::\d+)?;(\d+)
+              replacement: $1:$2
+              target_label: __address__
+
+  # Host metrics for node-level observability
+  hostmetrics:
+    collection_interval: 30s
+    scrapers:
+      cpu:
+        metrics:
+          system.cpu.utilization:
+            enabled: true
+      memory:
+        metrics:
+          system.memory.usage:
+            enabled: true
+      filesystem:
+        metrics:
+          system.filesystem.usage:
+            enabled: true
+      network:
+        metrics:
+          system.network.io:
+            enabled: true
+
+  # OTLP receiver for application traces/metrics
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  # Add standard resource attributes
+  resource:
+    attributes:
+      - key: deployment.environment
+        from_attribute: ENVIRONMENT
+        action: insert
+      - key: k8s.cluster.name
+        from_attribute: K8S_CLUSTER_NAME
+        action: insert
+      - key: k8s.namespace.name
+        from_attribute: K8S_NAMESPACE_NAME
+        action: insert
+
+  # Batch for efficiency
+  batch:
+    timeout: 10s
+    send_batch_size: 1024
+
+  # Memory limiter to prevent OOM
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 512
+    spike_limit_mib: 128
+
+exporters:
+  # Coralogix exporter
+  coralogix:
+    domain: "coralogix.com"
+    private_key: "${CORALOGIX_PRIVATE_KEY}"
+    application_name: "${APP_NAME}"
+    subsystem_name: "${SUBSYSTEM_NAME}"
+    timeout: 30s
+
+  # Debug exporter for troubleshooting
+  debug:
+    verbosity: detailed
+    sampling_initial: 5
+    sampling_thereafter: 200
+
+service:
+  pipelines:
+    metrics:
+      receivers: [prometheus, hostmetrics, otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [coralogix]
+    
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [coralogix]
+
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: detailed
+      address: 0.0.0.0:8888

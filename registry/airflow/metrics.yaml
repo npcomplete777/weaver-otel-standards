@@ -1,0 +1,59 @@
+groups:
+  - id: airflow.attributes
+    type: attribute_group
+    stability: alpha
+    brief: "Common Airflow Attributes"
+    attributes:
+      - id: dag.id
+        type: string
+        stability: alpha
+        brief: "DAG identifier"
+        examples: ["dag_etl_daily"]
+      - id: run.id
+        type: string
+        stability: alpha
+        brief: "DAG run identifier"
+        examples: ["manual__2023-01-01T00:00:00+00:00"]
+      - id: pool.name
+        type: string
+        stability: alpha
+        brief: "Pool name"
+        examples: ["default_pool"]
+      - id: state
+        type: string
+        stability: alpha
+        brief: "Execution state"
+        examples: ["success", "failed", "running"]
+
+  - id: airflow.dag.run.duration
+    metric_name: airflow.dag.run.duration
+    type: metric
+    stability: alpha
+    brief: "Duration of DAG run execution"
+    unit: "s"
+    instrument: gauge
+    attributes:
+      - ref: dag.id
+      - ref: run.id
+      - ref: state
+
+  - id: airflow.dag.run.count
+    metric_name: airflow.dag.run.count
+    type: metric
+    stability: alpha
+    brief: "Number of DAG runs by state"
+    unit: "{runs}"
+    instrument: counter
+    attributes:
+      - ref: dag.id
+      - ref: state
+
+  - id: airflow.pool.slots.open
+    metric_name: airflow.pool.slots.open
+    type: metric
+    stability: alpha
+    brief: "Number of open slots in pool"
+    unit: "{slots}"
+    instrument: gauge
+    attributes:
+      - ref: pool.name

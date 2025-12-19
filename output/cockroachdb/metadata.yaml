@@ -1,0 +1,30 @@
+
+
+type: "cockroachdb"
+status:
+  class: receiver
+  stability:
+    alpha: [metrics]
+metrics:
+  "cockroachdb.index.reads.total":
+    description: "Total number of reads from this index"
+    unit: "{reads}"
+    instrument: "gauge"
+    attributes:
+      - "table"
+      - "index"
+  "cockroachdb.sql.conns":
+    description: "Number of active SQL connections"
+    unit: "{connections}"
+    instrument: "gauge"
+  "cockroachdb.statement.execution.count":
+    description: "Number of times this statement was executed"
+    unit: "{executions}"
+    instrument: "gauge"
+    attributes:
+      - "database"
+      - "query"
+  "cockroachdb.storage.capacity":
+    description: "Total storage capacity"
+    unit: "By"
+    instrument: "gauge"

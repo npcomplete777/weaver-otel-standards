@@ -1,0 +1,25 @@
+
+
+type: "databricks"
+status:
+  class: receiver
+  stability:
+    alpha: [metrics]
+metrics:
+  "databricks.job.count":
+    description: "Total number of jobs in the workspace"
+    unit: "{job}"
+    instrument: "updowncounter"
+  "databricks.job.run.count":
+    description: "Number of job runs by state"
+    unit: "{run}"
+    instrument: "counter"
+    attributes:
+      - "databricks.job.state"
+  "databricks.job.run.duration":
+    description: "Duration of job run from start to completion"
+    unit: "ms"
+    instrument: "gauge"
+    attributes:
+      - "databricks.job.name"
+      - "databricks.job.state"

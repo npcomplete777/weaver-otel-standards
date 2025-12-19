@@ -1,0 +1,80 @@
+groups:
+  - id: hostmetrics.receiver.attributes
+    type: attribute_group
+    brief: "Host metrics receiver attributes"
+    stability: stable
+    attributes:
+      - id: host.name
+        type: string
+        brief: "Hostname of the system"
+        requirement_level: required
+        stability: stable
+        examples: ["node-01.prod.internal", "ip-10-0-1-45"]
+      - id: cpu.state
+        type: string
+        brief: "CPU state"
+        requirement_level: required
+        stability: stable
+        examples: ["idle", "user", "system", "iowait"]
+      - id: filesystem.device
+        type: string
+        brief: "Filesystem device name"
+        requirement_level: required
+        stability: stable
+        examples: ["/dev/sda1", "/dev/nvme0n1p1"]
+      - id: filesystem.mountpoint
+        type: string
+        brief: "Filesystem mount point"
+        requirement_level: required
+        stability: stable
+        examples: ["/", "/data", "/var/lib/docker"]
+      - id: network.interface
+        type: string
+        brief: "Network interface name"
+        requirement_level: required
+        stability: stable
+        examples: ["eth0", "ens5", "lo"]
+
+  - id: system.cpu.utilization
+    metric_name: system.cpu.utilization
+    type: metric
+    stability: stable
+    brief: "CPU utilization by state"
+    unit: "1"
+    instrument: gauge
+    attributes:
+      - ref: host.name
+      - ref: cpu.state
+
+  - id: system.memory.usage
+    metric_name: system.memory.usage
+    type: metric
+    stability: stable
+    brief: "Memory usage in bytes"
+    unit: "By"
+    instrument: gauge
+    attributes:
+      - ref: host.name
+
+  - id: system.filesystem.usage
+    metric_name: system.filesystem.usage
+    type: metric
+    stability: stable
+    brief: "Filesystem usage in bytes"
+    unit: "By"
+    instrument: gauge
+    attributes:
+      - ref: host.name
+      - ref: filesystem.device
+      - ref: filesystem.mountpoint
+
+  - id: system.network.io
+    metric_name: system.network.io
+    type: metric
+    stability: stable
+    brief: "Network bytes transmitted/received"
+    unit: "By"
+    instrument: counter
+    attributes:
+      - ref: host.name
+      - ref: network.interface

@@ -1,0 +1,13 @@
+pipelines:
+  - name: aj-debug
+    type: jinja2
+    inputs:
+      - registry
+    config:
+      templates:
+        - template: "aj-debug-metadata.yaml.j2"
+          filter: "."
+          application_mode: single
+          file_name: "airflow/aj-debug.yaml"
+          params:
+            receiver_name: "airflow"

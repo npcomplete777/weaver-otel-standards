@@ -1,0 +1,54 @@
+groups:
+  - id: deployment
+    type: entity
+    brief: "Deployment environment resource attributes"
+    stability: stable
+    attributes:
+      - id: environment
+        type: string
+        brief: "Deployment environment name"
+        requirement_level: required
+        stability: stable
+        examples: ["production", "staging", "development"]
+      - id: region
+        type: string
+        brief: "Cloud or datacenter region"
+        requirement_level: recommended
+        stability: stable
+        examples: ["us-east-1", "eu-west-1"]
+      - id: availability_zone
+        type: string
+        brief: "Availability zone within region"
+        requirement_level: recommended
+        stability: stable
+        examples: ["us-east-1a", "eu-west-1b"]
+
+  - id: kubernetes.resource
+    type: entity
+    brief: "Kubernetes resource attributes"
+    stability: stable
+    attributes:
+      - id: cluster.name
+        type: string
+        brief: "Kubernetes cluster name"
+        requirement_level: required
+        stability: stable
+        examples: ["prod-cluster-01", "staging-eks"]
+      - id: namespace.name
+        type: string
+        brief: "Kubernetes namespace"
+        requirement_level: required
+        stability: stable
+        examples: ["default", "payments", "data-pipeline"]
+      - id: pod.name
+        type: string
+        brief: "Kubernetes pod name"
+        requirement_level: recommended
+        stability: stable
+        examples: ["payment-service-7d8f9c-xyz"]
+      - id: deployment.name
+        type: string
+        brief: "Kubernetes deployment name"
+        requirement_level: recommended
+        stability: stable
+        examples: ["payment-service", "user-api"]

@@ -1,0 +1,46 @@
+groups:
+  - id: prometheus.receiver.attributes
+    type: attribute_group
+    brief: "Prometheus receiver scrape attributes"
+    stability: stable
+    attributes:
+      - id: prometheus.job
+        type: string
+        brief: "Prometheus job name"
+        requirement_level: required
+        stability: stable
+        examples: ["kubernetes-pods", "node-exporter"]
+      - id: prometheus.instance
+        type: string
+        brief: "Prometheus instance identifier"
+        requirement_level: required
+        stability: stable
+        examples: ["10.0.1.45:9090", "pod-xyz:8080"]
+      - id: prometheus.scrape.duration
+        type: double
+        brief: "Duration of the scrape in seconds"
+        requirement_level: recommended
+        stability: stable
+        examples: [0.123, 0.456]
+
+  - id: prometheus.scrape.duration
+    metric_name: prometheus.scrape.duration
+    type: metric
+    stability: stable
+    brief: "Time taken to scrape target"
+    unit: "s"
+    instrument: histogram
+    attributes:
+      - ref: prometheus.job
+      - ref: prometheus.instance
+
+  - id: prometheus.scrape.samples.scraped
+    metric_name: prometheus.scrape.samples.scraped
+    type: metric
+    stability: stable
+    brief: "Number of samples scraped"
+    unit: "{samples}"
+    instrument: gauge
+    attributes:
+      - ref: prometheus.job
+      - ref: prometheus.instance

@@ -1,0 +1,10 @@
+groups:
+  - id: cockroachdb.statement
+    type: metric
+    brief: "Statement execution stats"
+    prefix: cockroachdb.statement
+    metrics:
+      - name: execution.count
+        brief: "Count of executions"
+        instrument: int64.gauge
+        unit: "{executions}"

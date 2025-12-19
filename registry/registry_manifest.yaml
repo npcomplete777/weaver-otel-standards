@@ -1,0 +1,22 @@
+name: enterprise-registry
+semconv_version: 1.0.0
+schema_base_url: https://opentelemetry.io/schemas
+files:
+  # Core semantic conventions
+  - semantic_conventions/general.yaml
+  
+  # Resource conventions
+  - resources/common/infrastructure.yaml
+  
+  # Span conventions
+  - spans/common/http_services.yaml
+  
+  # Standard receiver conventions
+  - receivers/standard/prometheus.yaml
+  - receivers/standard/hostmetrics.yaml
+  - receivers/standard/mongodbatlas.yaml
+  
+  # Custom receiver metrics
+  - airflow/metrics.yaml
+  - databricks/metrics.yaml
+  - cockroachdb/metrics.yaml

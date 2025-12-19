@@ -1,0 +1,11 @@
+Debug is set to 1
+Generating artifacts for the registry `.`
+ℹ Found registry manifest: ./registry_manifest.yaml
+✔ `centralized-otel-registry` semconv registry `.` loaded (0 files)
+✔ No `before_resolution` policy violation
+✔ `centralized-otel-registry` semconv registry resolved
+✔ No `after_resolution` policy violation
+Loaded Weaver configuration from /Users/aaron.jacobs/weaver-otel-standards/weaver.yaml
+✔ Artifacts generated successfully
+
+Total execution time: 0.048561875s
